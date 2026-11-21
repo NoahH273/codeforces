@@ -29,7 +29,9 @@ public class Main {
                 }
             }
 
-            while(r + 1 >= l + (l + 1) + (l + 2)) {
+            int minMoves = r + r - l;
+
+            while(r + 1 < x) {
                 r++;
                 total += r;
 
@@ -42,17 +44,10 @@ public class Main {
                     l--;
                     total += l;
                 }
+                minMoves = Math.min(minMoves, r + r - l);
             }
 
-            int stacks = r - 1;
-            int attacks = r - l + 1;
-            int moves = stacks + attacks;
-            System.out.println("\n");
-            System.out.println("r: " + r);
-            System.out.println("l: " + l);
-            System.out.println("total: " + total);
-            System.out.println("x: " + x);
-            System.out.println(moves);
+            System.out.println(minMoves);
         }
     }
 }
