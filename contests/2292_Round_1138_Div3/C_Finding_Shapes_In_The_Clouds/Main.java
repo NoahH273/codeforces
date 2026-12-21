@@ -14,33 +14,20 @@ public class Main {
                 continue;
             }
 
-            char first = ' ';
-            char second = ' ';
-            for (int i = 0; i < s.length(); i++) {
-                char c = s.charAt(i);
-                if (first == ' ') {
-                    first = c;
-                } else if (second == ' ') {
-                    if (c == first) {
-                        first = ' ';
-                    } else {
-                        second = c;
-                    }
-                } else {
-                    if (c == first) {
-                        first = second == '0' ? '1' : '0';
-                        second = ' ';
-                    } else {    // then c must == second
-                        second = ' ';
-                    }
+            boolean pair = false;
+            for (int i = 1; i < s.length(); i++) {
+                if (s.charAt(i) == s.charAt(i - 1)) {
+                    pair = true;
+                    break;
                 }
             }
 
-            if (first == ' ' && second == ' ') {
+            if (pair) {
                 System.out.println("YES");
             } else {
                 System.out.println("NO");
             }
+
         }
     }
 }
