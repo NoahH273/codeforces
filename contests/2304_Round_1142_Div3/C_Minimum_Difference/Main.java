@@ -17,39 +17,29 @@ public class Main {
                 continue;
             }
 
-            int base = (int) ((Math.pow(n, 2) - n) / 2);
-
-            int x = s - base;
-
-            if (x <= n - 1) {
+            int sum = (int) ((Math.pow(n, 2) + n) / 2);
+            if (sum > s) {
                 System.out.println(-1);
                 continue;
             }
 
             int min = 1;
-            int seriesMax = n - 1;
-            int max = x;
+            int max = n;
+            int shifts = (s - sum) / n;
+            sum += n * shifts;
+            min += shifts;
+            max += shifts;
 
-            while (max - seriesMax > n) {
-                min++;
-                seriesMax++;
-                max -= n - 1;
-            }
+            int dif = s - sum;
 
-            int gap = max - seriesMax;
-            int moveTerms = (gap - 1) / 2;
-            max -= moveTerms;
-
-            for (int i = min; i <= seriesMax - moveTerms; i++) {
+            for (int i = min; i <= max - dif; i++) {
                 System.out.print(i + " ");
             }
 
-            for (int i = max - moveTerms; i <= max; i++) {
+            for (int i = max - dif + 2; i <= max + 1; i++) {
                 System.out.print(i + " ");
             }
-
             System.out.println();
-            
         }
     }
 }
