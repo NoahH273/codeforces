@@ -41,6 +41,10 @@ public class Main {
             swap = Math.min(curSwap, bothSwap);
             noSwap = Math.min(prevSwap, neitherSwap);
 
+            if (swap == Long.MAX_VALUE && noSwap == Long.MAX_VALUE) {
+                break;
+            }
+
             prevS = s;
             revPrevS = revS;
         }
