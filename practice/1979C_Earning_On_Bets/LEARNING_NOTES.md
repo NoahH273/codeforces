@@ -26,6 +26,4 @@ for every outcome $i$. The constructed bets therefore guarantee a profit. If the
 
 ## Implementation
 
-Use a Java `long` for the total cost. Individual bets and payouts fit in an `int`, but their accumulated cost can overflow before the algorithm rejects an infeasible instance. A single comparison of the total against $L$ suffices because all payouts are equal.
-
 With the given multiplier bound, the algorithm takes $O(n)$ time and $O(n)$ space for the arrays and output.

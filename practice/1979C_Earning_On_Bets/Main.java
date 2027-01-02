@@ -17,7 +17,7 @@ public class Main {
             }
 
             int[] x = new int[n];
-            int c = 0;
+            long c = 0;
             for (int i = 0; i < n; i++) {
                 int bet = target / k[i];
                 x[i] = bet;
